@@ -3,24 +3,23 @@ info:
   title: Real-Time Inventory Management API
   version: 1.0.1
   description: API documentation for the backend service.
-
 servers:
-  - url: http://localhost:4000
-
+- url: http://localhost:4000
 security: []
-
 tags:
-  - name: Health
-  - name: Auth
-  - name: Products
-  - name: Warehouses
-  - name: Inventory
-
+- name: Health
+- name: Auth
+- name: Products
+- name: Warehouses
+- name: Inventory
+- name: Events
+- name: Notifications
 paths:
   /health:
     get:
       summary: Health check
-      tags: [Health]
+      tags:
+      - Health
       security: []
       responses:
         '200':
@@ -31,11 +30,11 @@ paths:
                 $ref: '#/components/schemas/HealthResponse'
               example:
                 status: ok
-
   /auth/register:
     post:
       summary: Register a user
-      tags: [Auth]
+      tags:
+      - Auth
       security: []
       requestBody:
         required: true
@@ -85,11 +84,11 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Internal server error
-
   /auth/login:
     post:
       summary: Login user
-      tags: [Auth]
+      tags:
+      - Auth
       security: []
       requestBody:
         required: true
@@ -139,14 +138,14 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: JWT_SECRET is not configured
-
   /auth/me:
     get:
       summary: Get current authenticated user
       description: Requires authentication.
-      tags: [Auth]
+      tags:
+      - Auth
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       responses:
         '200':
           description: Current user returned successfully
@@ -181,14 +180,14 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: User not found
-
   /products:
     get:
       summary: List products
       description: Requires authentication.
-      tags: [Products]
+      tags:
+      - Products
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       responses:
         '200':
           description: Products returned successfully
@@ -198,13 +197,13 @@ paths:
                 $ref: '#/components/schemas/GetProductsResponse'
               example:
                 products:
-                  - id: cmprod001
-                    name: Demo Product
-                    sku: DEMO-SKU-001
-                    description: Demo product description
-                    unit: pcs
-                    createdAt: '2026-04-04T10:10:00.000Z'
-                    updatedAt: '2026-04-04T10:10:00.000Z'
+                - id: cmprod001
+                  name: Demo Product
+                  sku: DEMO-SKU-001
+                  description: Demo product description
+                  unit: pcs
+                  createdAt: '2026-04-04T10:10:00.000Z'
+                  updatedAt: '2026-04-04T10:10:00.000Z'
         '401':
           description: Unauthorized or invalid token
           content:
@@ -221,9 +220,10 @@ paths:
     post:
       summary: Create product
       description: Requires authentication and ADMIN role.
-      tags: [Products]
+      tags:
+      - Products
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -287,16 +287,16 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: SKU already exists
-
   /products/{id}:
     get:
       summary: Get product by ID
       description: Requires authentication.
-      tags: [Products]
+      tags:
+      - Products
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdParam'
+      - $ref: '#/components/parameters/IdParam'
       responses:
         '200':
           description: Product returned successfully
@@ -337,11 +337,12 @@ paths:
     patch:
       summary: Update product
       description: Requires authentication and ADMIN role.
-      tags: [Products]
+      tags:
+      - Products
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdParam'
+      - $ref: '#/components/parameters/IdParam'
       requestBody:
         required: true
         content:
@@ -416,11 +417,12 @@ paths:
     delete:
       summary: Delete product
       description: Requires authentication and ADMIN role.
-      tags: [Products]
+      tags:
+      - Products
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdParam'
+      - $ref: '#/components/parameters/IdParam'
       responses:
         '204':
           description: Product deleted successfully
@@ -453,14 +455,14 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Product not found
-
   /warehouses:
     get:
       summary: List warehouses
       description: Requires authentication.
-      tags: [Warehouses]
+      tags:
+      - Warehouses
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       responses:
         '200':
           description: Warehouses returned successfully
@@ -470,12 +472,12 @@ paths:
                 $ref: '#/components/schemas/GetWarehousesResponse'
               example:
                 warehouses:
-                  - id: cmwh001
-                    name: Main Warehouse
-                    code: WH-A
-                    location: Adelaide
-                    createdAt: '2026-04-04T10:20:00.000Z'
-                    updatedAt: '2026-04-04T10:20:00.000Z'
+                - id: cmwh001
+                  name: Main Warehouse
+                  code: WH-A
+                  location: Adelaide
+                  createdAt: '2026-04-04T10:20:00.000Z'
+                  updatedAt: '2026-04-04T10:20:00.000Z'
         '401':
           description: Unauthorized or invalid token
           content:
@@ -492,9 +494,10 @@ paths:
     post:
       summary: Create warehouse
       description: Requires authentication and ADMIN role.
-      tags: [Warehouses]
+      tags:
+      - Warehouses
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -556,16 +559,16 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Warehouse code already exists
-
   /warehouses/{id}:
     get:
       summary: Get warehouse by ID
       description: Requires authentication.
-      tags: [Warehouses]
+      tags:
+      - Warehouses
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdParam'
+      - $ref: '#/components/parameters/IdParam'
       responses:
         '200':
           description: Warehouse returned successfully
@@ -605,11 +608,12 @@ paths:
     patch:
       summary: Update warehouse
       description: Requires authentication and ADMIN role.
-      tags: [Warehouses]
+      tags:
+      - Warehouses
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdParam'
+      - $ref: '#/components/parameters/IdParam'
       requestBody:
         required: true
         content:
@@ -682,11 +686,12 @@ paths:
     delete:
       summary: Delete warehouse
       description: Requires authentication and ADMIN role.
-      tags: [Warehouses]
+      tags:
+      - Warehouses
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdParam'
+      - $ref: '#/components/parameters/IdParam'
       responses:
         '204':
           description: Warehouse deleted successfully
@@ -719,14 +724,14 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Warehouse not found
-
   /inventory:
     get:
       summary: Get inventory list
       description: Requires authentication.
-      tags: [Inventory]
+      tags:
+      - Inventory
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       responses:
         '200':
           description: Inventory list returned successfully
@@ -736,24 +741,24 @@ paths:
                 $ref: '#/components/schemas/GetInventoryResponse'
               example:
                 inventory:
-                  - id: cmnirggjo0005v9mgoqn53con
-                    productId: cmnipustk0001v9mghxodgqvm
-                    warehouseId: cmnipvcsv0003v9mgdphtlyvb
-                    onHand: 77
-                    reserved: 2
-                    createdAt: '2026-04-03T10:28:32.580Z'
-                    updatedAt: '2026-04-03T16:29:15.373Z'
-                    available: 75
-                    product:
-                      id: cmnipustk0001v9mghxodgqvm
-                      name: Demo Product
-                      sku: DEMO-SKU-001
-                      unit: pcs
-                    warehouse:
-                      id: cmnipvcsv0003v9mgdphtlyvb
-                      name: Main Warehouse
-                      code: WH-A
-                      location: Adelaide
+                - id: cmnirggjo0005v9mgoqn53con
+                  productId: cmnipustk0001v9mghxodgqvm
+                  warehouseId: cmnipvcsv0003v9mgdphtlyvb
+                  onHand: 77
+                  reserved: 2
+                  createdAt: '2026-04-03T10:28:32.580Z'
+                  updatedAt: '2026-04-03T16:29:15.373Z'
+                  available: 75
+                  product:
+                    id: cmnipustk0001v9mghxodgqvm
+                    name: Demo Product
+                    sku: DEMO-SKU-001
+                    unit: pcs
+                  warehouse:
+                    id: cmnipvcsv0003v9mgdphtlyvb
+                    name: Main Warehouse
+                    code: WH-A
+                    location: Adelaide
         '401':
           description: Unauthorized
           content:
@@ -767,14 +772,14 @@ paths:
                 invalidToken:
                   value:
                     message: Invalid or expired token
-
   /inventory/transactions:
     get:
       summary: Get inventory transactions
       description: Requires authentication.
-      tags: [Inventory]
+      tags:
+      - Inventory
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       responses:
         '200':
           description: Inventory transactions returned successfully
@@ -784,35 +789,35 @@ paths:
                 $ref: '#/components/schemas/GetTransactionsResponse'
               example:
                 transactions:
-                  - id: cmnj4cc8d0007v9kg2de8ujjj
-                    type: COMMIT_OUT
-                    productId: cmnipustk0001v9mghxodgqvm
-                    warehouseId: cmnipvcsv0003v9mgdphtlyvb
-                    sourceWarehouseId: null
-                    targetWarehouseId: null
-                    quantity: 3
-                    beforeOnHand: 80
-                    afterOnHand: 77
-                    beforeReserved: 5
-                    afterReserved: 2
-                    reference: COM-TEST
-                    note: Commit test
-                    createdById: cmnipnkxg0000v9mgm9e326um
-                    createdAt: '2026-04-03T16:29:15.373Z'
-                    product:
-                      id: cmnipustk0001v9mghxodgqvm
-                      name: Demo Product
-                      sku: DEMO-SKU-001
-                    warehouse:
-                      id: cmnipvcsv0003v9mgdphtlyvb
-                      name: Main Warehouse
-                      code: WH-A
-                    sourceWarehouse: null
-                    targetWarehouse: null
-                    createdBy:
-                      id: cmnipnkxg0000v9mgm9e326um
-                      email: staff@example.com
-                      role: STAFF
+                - id: cmnj4cc8d0007v9kg2de8ujjj
+                  type: COMMIT_OUT
+                  productId: cmnipustk0001v9mghxodgqvm
+                  warehouseId: cmnipvcsv0003v9mgdphtlyvb
+                  sourceWarehouseId: null
+                  targetWarehouseId: null
+                  quantity: 3
+                  beforeOnHand: 80
+                  afterOnHand: 77
+                  beforeReserved: 5
+                  afterReserved: 2
+                  reference: COM-TEST
+                  note: Commit test
+                  createdById: cmnipnkxg0000v9mgm9e326um
+                  createdAt: '2026-04-03T16:29:15.373Z'
+                  product:
+                    id: cmnipustk0001v9mghxodgqvm
+                    name: Demo Product
+                    sku: DEMO-SKU-001
+                  warehouse:
+                    id: cmnipvcsv0003v9mgdphtlyvb
+                    name: Main Warehouse
+                    code: WH-A
+                  sourceWarehouse: null
+                  targetWarehouse: null
+                  createdBy:
+                    id: cmnipnkxg0000v9mgm9e326um
+                    email: staff@example.com
+                    role: STAFF
         '401':
           description: Unauthorized
           content:
@@ -826,14 +831,14 @@ paths:
                 invalidToken:
                   value:
                     message: Invalid or expired token
-
   /inventory/increase:
     post:
       summary: Increase inventory
       description: Requires authentication.
-      tags: [Inventory]
+      tags:
+      - Inventory
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -910,14 +915,14 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Product not found
-
   /inventory/decrease:
     post:
       summary: Decrease inventory
       description: Requires authentication.
-      tags: [Inventory]
+      tags:
+      - Inventory
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -994,14 +999,14 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Inventory record not found
-
   /inventory/transfer:
     post:
       summary: Transfer inventory between warehouses
       description: Requires authentication.
-      tags: [Inventory]
+      tags:
+      - Inventory
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -1088,14 +1093,14 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Source inventory record not found
-
   /inventory/reserve:
     post:
       summary: Reserve inventory
       description: Requires authentication. Reserve available stock without changing physical on-hand quantity.
-      tags: [Inventory]
+      tags:
+      - Inventory
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -1107,7 +1112,7 @@ paths:
               warehouseId: cmnipvcsv0003v9mgdphtlyvb
               quantity: 10
               reference: RES-001
-              note: Reserve stock for order #1001
+              note: Reserve stock for order
       responses:
         '200':
           description: Inventory reserved successfully
@@ -1140,7 +1145,7 @@ paths:
                     beforeReserved: 0
                     afterReserved: 10
                     reference: RES-001
-                    note: Reserve stock for order #1001
+                    note: Reserve stock for order
                     createdById: cmnipnkxg0000v9mgm9e326um
                     createdAt: '2026-04-03T16:28:49.207Z'
         '400':
@@ -1172,14 +1177,14 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Inventory record not found
-
   /inventory/release:
     post:
       summary: Release reserved inventory
       description: Requires authentication. Release previously reserved stock without changing physical on-hand quantity.
-      tags: [Inventory]
+      tags:
+      - Inventory
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -1256,14 +1261,15 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Inventory record not found
-
   /inventory/commit-reserved:
     post:
       summary: Commit reserved inventory to stock out
-      description: Requires authentication. Convert reserved stock into an actual stock-out operation by decreasing both reserved and on-hand quantities.
-      tags: [Inventory]
+      description: Requires authentication. Convert reserved stock into an actual stock-out operation by decreasing both reserved
+        and on-hand quantities.
+      tags:
+      - Inventory
       security:
-        - bearerAuth: []
+      - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -1340,7 +1346,248 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               example:
                 message: Inventory record not found
-
+  /events:
+    get:
+      summary: List domain events
+      description: List domain events for operational monitoring. Results can be filtered by status, event type, or aggregate
+        ID.
+      tags:
+      - Events
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/DomainEventStatus'
+        description: Filter by domain event status
+      - name: eventType
+        in: query
+        required: false
+        schema:
+          type: string
+          example: inbound.approved
+        description: Filter by domain event type
+      - name: aggregateId
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Filter by aggregate ID
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+        description: Maximum number of events to return
+      responses:
+        '200':
+          description: Domain events returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListDomainEventsResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: &id001
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema: *id001
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema: *id001
+  /events/{id}:
+    get:
+      summary: Get domain event by ID
+      description: Return a single domain event, including its processing status and retry metadata.
+      tags:
+      - Events
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Domain event ID
+      responses:
+        '200':
+          description: Domain event returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetDomainEventResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: *id001
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema: *id001
+        '404':
+          description: Domain event not found
+          content:
+            application/json:
+              schema: *id001
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema: *id001
+  /events/{id}/retry:
+    post:
+      summary: Retry failed or dead domain event
+      description: Reset a FAILED or DEAD domain event back to PENDING so that the BullMQ worker can process it again.
+      tags:
+      - Events
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Domain event ID
+      responses:
+        '200':
+          description: Domain event retry scheduled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetryDomainEventResponse'
+        '400':
+          description: Only FAILED or DEAD events can be retried
+          content:
+            application/json:
+              schema: *id001
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: *id001
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema: *id001
+        '404':
+          description: Domain event not found
+          content:
+            application/json:
+              schema: *id001
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema: *id001
+  /events/{id}/replay:
+    post:
+      summary: Replay a domain event
+      description: Re-enqueue a PROCESSED, FAILED, or DEAD domain event as a replay job. Business side effects remain safe
+        because inventory posting is idempotent.
+      tags:
+      - Events
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Domain event ID
+      responses:
+        '202':
+          description: Domain event replay enqueued successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReplayDomainEventResponse'
+        '400':
+          description: Only PROCESSED, FAILED, or DEAD events can be replayed
+          content:
+            application/json:
+              schema: *id001
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: *id001
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema: *id001
+        '404':
+          description: Domain event not found
+          content:
+            application/json:
+              schema: *id001
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema: *id001
+  /notifications:
+    get:
+      summary: List notifications
+      description: List notification records generated by event consumers. Results can be filtered by event type or status.
+      tags:
+      - Notifications
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: eventType
+        in: query
+        required: false
+        schema:
+          type: string
+          example: inbound.approved
+        description: Filter notifications by source event type
+      - name: status
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/NotificationStatus'
+        description: Filter notifications by delivery status
+      responses:
+        '200':
+          description: Notifications returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListNotificationsResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema: *id001
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema: *id001
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema: *id001
 components:
   securitySchemes:
     bearerAuth:
@@ -1348,7 +1595,6 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: Send a JWT access token in the Authorization header as `Bearer <token>`.
-
   parameters:
     IdParam:
       name: id
@@ -1357,7 +1603,6 @@ components:
       description: Resource ID
       schema:
         type: string
-
   schemas:
     HealthResponse:
       type: object
@@ -1365,19 +1610,20 @@ components:
         status:
           type: string
           example: ok
-      required: [status]
-
+      required:
+      - status
     ErrorResponse:
       type: object
       properties:
         message:
           type: string
-      required: [message]
-
+      required:
+      - message
     Role:
       type: string
-      enum: [ADMIN, STAFF]
-
+      enum:
+      - ADMIN
+      - STAFF
     UserPublic:
       type: object
       properties:
@@ -1391,21 +1637,26 @@ components:
         createdAt:
           type: string
           format: date-time
-      required: [id, email, role, createdAt]
-
+      required:
+      - id
+      - email
+      - role
+      - createdAt
     UserProfile:
       allOf:
-        - $ref: '#/components/schemas/UserPublic'
-        - type: object
-          properties:
-            updatedAt:
-              type: string
-              format: date-time
-          required: [updatedAt]
-
+      - $ref: '#/components/schemas/UserPublic'
+      - type: object
+        properties:
+          updatedAt:
+            type: string
+            format: date-time
+        required:
+        - updatedAt
     RegisterInput:
       type: object
-      required: [email, password]
+      required:
+      - email
+      - password
       properties:
         email:
           type: string
@@ -1415,10 +1666,11 @@ components:
           minLength: 6
         role:
           $ref: '#/components/schemas/Role'
-
     LoginInput:
       type: object
-      required: [email, password]
+      required:
+      - email
+      - password
       properties:
         email:
           type: string
@@ -1426,7 +1678,6 @@ components:
         password:
           type: string
           minLength: 1
-
     RegisterResponse:
       type: object
       properties:
@@ -1434,8 +1685,9 @@ components:
           type: string
         user:
           $ref: '#/components/schemas/UserPublic'
-      required: [message, user]
-
+      required:
+      - message
+      - user
     LoginResponse:
       type: object
       properties:
@@ -1445,8 +1697,10 @@ components:
           type: string
         user:
           $ref: '#/components/schemas/UserPublic'
-      required: [message, token, user]
-
+      required:
+      - message
+      - token
+      - user
     Product:
       type: object
       properties:
@@ -1468,11 +1722,17 @@ components:
         updatedAt:
           type: string
           format: date-time
-      required: [id, name, sku, createdAt, updatedAt]
-
+      required:
+      - id
+      - name
+      - sku
+      - createdAt
+      - updatedAt
     CreateProductInput:
       type: object
-      required: [name, sku]
+      required:
+      - name
+      - sku
       properties:
         name:
           type: string
@@ -1484,7 +1744,6 @@ components:
           type: string
         unit:
           type: string
-
     UpdateProductInput:
       type: object
       properties:
@@ -1498,7 +1757,6 @@ components:
           type: string
         unit:
           type: string
-
     ProductMutationResponse:
       type: object
       properties:
@@ -1506,8 +1764,9 @@ components:
           type: string
         product:
           $ref: '#/components/schemas/Product'
-      required: [message, product]
-
+      required:
+      - message
+      - product
     GetProductsResponse:
       type: object
       properties:
@@ -1515,15 +1774,15 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Product'
-      required: [products]
-
+      required:
+      - products
     GetProductResponse:
       type: object
       properties:
         product:
           $ref: '#/components/schemas/Product'
-      required: [product]
-
+      required:
+      - product
     Warehouse:
       type: object
       properties:
@@ -1542,11 +1801,17 @@ components:
         updatedAt:
           type: string
           format: date-time
-      required: [id, name, code, createdAt, updatedAt]
-
+      required:
+      - id
+      - name
+      - code
+      - createdAt
+      - updatedAt
     CreateWarehouseInput:
       type: object
-      required: [name, code]
+      required:
+      - name
+      - code
       properties:
         name:
           type: string
@@ -1556,7 +1821,6 @@ components:
           minLength: 1
         location:
           type: string
-
     UpdateWarehouseInput:
       type: object
       properties:
@@ -1568,7 +1832,6 @@ components:
           minLength: 1
         location:
           type: string
-
     WarehouseMutationResponse:
       type: object
       properties:
@@ -1576,8 +1839,9 @@ components:
           type: string
         warehouse:
           $ref: '#/components/schemas/Warehouse'
-      required: [message, warehouse]
-
+      required:
+      - message
+      - warehouse
     GetWarehousesResponse:
       type: object
       properties:
@@ -1585,26 +1849,25 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Warehouse'
-      required: [warehouses]
-
+      required:
+      - warehouses
     GetWarehouseResponse:
       type: object
       properties:
         warehouse:
           $ref: '#/components/schemas/Warehouse'
-      required: [warehouse]
-
+      required:
+      - warehouse
     InventoryType:
       type: string
       enum:
-        - STOCK_IN
-        - STOCK_OUT
-        - TRANSFER
-        - ADJUSTMENT
-        - RESERVE
-        - RELEASE
-        - COMMIT_OUT
-
+      - STOCK_IN
+      - STOCK_OUT
+      - TRANSFER
+      - ADJUSTMENT
+      - RESERVE
+      - RELEASE
+      - COMMIT_OUT
     InventoryRecord:
       type: object
       properties:
@@ -1627,15 +1890,14 @@ components:
         available:
           type: integer
       required:
-        - id
-        - productId
-        - warehouseId
-        - onHand
-        - reserved
-        - createdAt
-        - updatedAt
-        - available
-
+      - id
+      - productId
+      - warehouseId
+      - onHand
+      - reserved
+      - createdAt
+      - updatedAt
+      - available
     ProductSummary:
       type: object
       properties:
@@ -1648,8 +1910,10 @@ components:
         unit:
           type: string
           nullable: true
-      required: [id, name, sku]
-
+      required:
+      - id
+      - name
+      - sku
     WarehouseSummary:
       type: object
       properties:
@@ -1662,8 +1926,10 @@ components:
         location:
           type: string
           nullable: true
-      required: [id, name, code]
-
+      required:
+      - id
+      - name
+      - code
     WarehouseLiteSummary:
       type: object
       nullable: true
@@ -1674,7 +1940,6 @@ components:
           type: string
         code:
           type: string
-
     UserSummary:
       type: object
       nullable: true
@@ -1686,7 +1951,6 @@ components:
           format: email
         role:
           $ref: '#/components/schemas/Role'
-
     InventoryTransaction:
       type: object
       properties:
@@ -1727,50 +1991,47 @@ components:
           type: string
           format: date-time
       required:
-        - id
-        - type
-        - productId
-        - quantity
-        - beforeOnHand
-        - afterOnHand
-        - beforeReserved
-        - afterReserved
-        - createdById
-        - createdAt
-
+      - id
+      - type
+      - productId
+      - quantity
+      - beforeOnHand
+      - afterOnHand
+      - beforeReserved
+      - afterReserved
+      - createdById
+      - createdAt
     InventoryTransactionWithRelations:
       allOf:
-        - $ref: '#/components/schemas/InventoryTransaction'
-        - type: object
-          properties:
-            product:
-              type: object
-              properties:
-                id:
-                  type: string
-                name:
-                  type: string
-                sku:
-                  type: string
-            warehouse:
-              $ref: '#/components/schemas/WarehouseLiteSummary'
-            sourceWarehouse:
-              $ref: '#/components/schemas/WarehouseLiteSummary'
-            targetWarehouse:
-              $ref: '#/components/schemas/WarehouseLiteSummary'
-            createdBy:
-              $ref: '#/components/schemas/UserSummary'
-
+      - $ref: '#/components/schemas/InventoryTransaction'
+      - type: object
+        properties:
+          product:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              sku:
+                type: string
+          warehouse:
+            $ref: '#/components/schemas/WarehouseLiteSummary'
+          sourceWarehouse:
+            $ref: '#/components/schemas/WarehouseLiteSummary'
+          targetWarehouse:
+            $ref: '#/components/schemas/WarehouseLiteSummary'
+          createdBy:
+            $ref: '#/components/schemas/UserSummary'
     InventoryWithRelations:
       allOf:
-        - $ref: '#/components/schemas/InventoryRecord'
-        - type: object
-          properties:
-            product:
-              $ref: '#/components/schemas/ProductSummary'
-            warehouse:
-              $ref: '#/components/schemas/WarehouseSummary'
-
+      - $ref: '#/components/schemas/InventoryRecord'
+      - type: object
+        properties:
+          product:
+            $ref: '#/components/schemas/ProductSummary'
+          warehouse:
+            $ref: '#/components/schemas/WarehouseSummary'
     InventoryMutationData:
       type: object
       properties:
@@ -1778,8 +2039,9 @@ components:
           $ref: '#/components/schemas/InventoryRecord'
         transaction:
           $ref: '#/components/schemas/InventoryTransaction'
-      required: [inventory, transaction]
-
+      required:
+      - inventory
+      - transaction
     InventoryMutationResponse:
       type: object
       properties:
@@ -1787,8 +2049,9 @@ components:
           type: string
         data:
           $ref: '#/components/schemas/InventoryMutationData'
-      required: [message, data]
-
+      required:
+      - message
+      - data
     TransferInventoryData:
       type: object
       properties:
@@ -1798,8 +2061,10 @@ components:
           $ref: '#/components/schemas/InventoryRecord'
         transaction:
           $ref: '#/components/schemas/InventoryTransaction'
-      required: [sourceInventory, targetInventory, transaction]
-
+      required:
+      - sourceInventory
+      - targetInventory
+      - transaction
     TransferInventoryResponse:
       type: object
       properties:
@@ -1807,8 +2072,9 @@ components:
           type: string
         data:
           $ref: '#/components/schemas/TransferInventoryData'
-      required: [message, data]
-
+      required:
+      - message
+      - data
     GetInventoryResponse:
       type: object
       properties:
@@ -1816,8 +2082,8 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/InventoryWithRelations'
-      required: [inventory]
-
+      required:
+      - inventory
     GetTransactionsResponse:
       type: object
       properties:
@@ -1825,14 +2091,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/InventoryTransactionWithRelations'
-      required: [transactions]
-
+      required:
+      - transactions
     IncreaseInventoryInput:
       type: object
       required:
-        - productId
-        - warehouseId
-        - quantity
+      - productId
+      - warehouseId
+      - quantity
       properties:
         productId:
           type: string
@@ -1850,13 +2116,12 @@ components:
         note:
           type: string
           description: Optional note
-
     DecreaseInventoryInput:
       type: object
       required:
-        - productId
-        - warehouseId
-        - quantity
+      - productId
+      - warehouseId
+      - quantity
       properties:
         productId:
           type: string
@@ -1872,14 +2137,13 @@ components:
           type: string
         note:
           type: string
-
     TransferInventoryInput:
       type: object
       required:
-        - productId
-        - sourceWarehouseId
-        - targetWarehouseId
-        - quantity
+      - productId
+      - sourceWarehouseId
+      - targetWarehouseId
+      - quantity
       properties:
         productId:
           type: string
@@ -1894,13 +2158,12 @@ components:
           type: string
         note:
           type: string
-
     ReserveInventoryInput:
       type: object
       required:
-        - productId
-        - warehouseId
-        - quantity
+      - productId
+      - warehouseId
+      - quantity
       properties:
         productId:
           type: string
@@ -1918,13 +2181,12 @@ components:
         note:
           type: string
           description: Optional note
-
     ReleaseInventoryInput:
       type: object
       required:
-        - productId
-        - warehouseId
-        - quantity
+      - productId
+      - warehouseId
+      - quantity
       properties:
         productId:
           type: string
@@ -1942,13 +2204,12 @@ components:
         note:
           type: string
           description: Optional note
-
     CommitReservedInventoryInput:
       type: object
       required:
-        - productId
-        - warehouseId
-        - quantity
+      - productId
+      - warehouseId
+      - quantity
       properties:
         productId:
           type: string
@@ -1966,3 +2227,180 @@ components:
         note:
           type: string
           description: Optional note
+    DomainEventStatus:
+      type: string
+      enum:
+      - PENDING
+      - PROCESSING
+      - PROCESSED
+      - FAILED
+      - DEAD
+      example: PROCESSED
+    DomainEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          example: cmq47uogo0004v9pgr95f27d0
+        eventType:
+          type: string
+          example: outbound.approved
+        aggregateType:
+          type: string
+          example: OutboundOrder
+        aggregateId:
+          type: string
+          example: cmq47uoep0001v9pgh5gn161g
+        payload:
+          type: object
+          additionalProperties: true
+        status:
+          $ref: '#/components/schemas/DomainEventStatus'
+        retryCount:
+          type: integer
+          example: 0
+        maxRetries:
+          type: integer
+          example: 3
+        lastError:
+          type: string
+          nullable: true
+          example: null
+        nextRetryAt:
+          type: string
+          format: date-time
+          nullable: true
+        processedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+      - id
+      - eventType
+      - aggregateType
+      - aggregateId
+      - payload
+      - status
+      - retryCount
+      - maxRetries
+      - createdAt
+      - updatedAt
+    ListDomainEventsResponse:
+      type: object
+      properties:
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/DomainEvent'
+      required:
+      - events
+    GetDomainEventResponse:
+      type: object
+      properties:
+        event:
+          $ref: '#/components/schemas/DomainEvent'
+      required:
+      - event
+    RetryDomainEventResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Domain event retry scheduled successfully
+        event:
+          $ref: '#/components/schemas/DomainEvent'
+      required:
+      - message
+      - event
+    ReplayDomainEventResponse:
+      type: object
+      properties:
+        eventId:
+          type: string
+          example: cmq47uogo0004v9pgr95f27d0
+        eventType:
+          type: string
+          example: outbound.approved
+        status:
+          $ref: '#/components/schemas/DomainEventStatus'
+        replayJobId:
+          type: string
+          example: '5'
+        message:
+          type: string
+          example: Domain event replay enqueued successfully
+      required:
+      - eventId
+      - eventType
+      - status
+      - replayJobId
+      - message
+    NotificationStatus:
+      type: string
+      enum:
+      - PENDING
+      - SENT
+      - FAILED
+      example: SENT
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          example: cmq726tay0008v9ao8bxv8x4e
+        eventId:
+          type: string
+          example: cmq726t9a0004v9ao5fsy2z3d
+        eventType:
+          type: string
+          example: inbound.approved
+        channel:
+          type: string
+          example: SYSTEM
+        recipient:
+          type: string
+          nullable: true
+          example: null
+        title:
+          type: string
+          example: Inbound order approved
+        message:
+          type: string
+          example: Inbound order INB-1054 has been approved and processed.
+        status:
+          $ref: '#/components/schemas/NotificationStatus'
+        sentAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+      - id
+      - eventId
+      - eventType
+      - channel
+      - title
+      - message
+      - status
+      - createdAt
+      - updatedAt
+    ListNotificationsResponse:
+      type: object
+      properties:
+        notifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+      required:
+      - notifications
